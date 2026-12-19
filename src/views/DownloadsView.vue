@@ -1,10 +1,6 @@
 <script setup lang="ts">
-import { ROUTE_NAMES, ROUTE_PATHS } from '@/router';
-import { changeRoute } from '@/helpers/changeRoute';
-
 // Components
 import TextPageWrapper from '@/components/TextPageWrapper.vue';
-import Button from '@/components/helper/ButtonComponent.vue';
 import SocialDownload from '@/components/helper/SocialDownloadComponent.vue';
 </script>
 
