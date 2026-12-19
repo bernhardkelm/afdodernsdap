@@ -2,8 +2,10 @@ name: Deploy
 
 on:
   push:
-    branches:
-      - main
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+permissions: {}
 
 jobs:
   trigger-gitlab:
@@ -11,10 +13,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # ref selects the deployment repo branch, SOURCE_REF the GitHub tag it clones
       - name: Trigger GitLab Deployment pipeline
+        env:
+          GITLAB_TRIGGER_TOKEN: ${{ secrets.GITLAB_TRIGGER_TOKEN }}
+          GITLAB_TRIGGER_URL: ${{ secrets.GITLAB_TRIGGER_URL }}
+          SOURCE_REF: ${{ github.ref_name }}
         run: |
           curl -X POST \
             --fail-with-body \
-            -F token=${{ secrets.GITLAB_TRIGGER_TOKEN }} \
-            -F ref=main \
-            "${{ secrets.GITLAB_TRIGGER_URL }}"
+            --form-string "token=${GITLAB_TRIGGER_TOKEN}" \
+            --form-string "ref=main" \
+            --form-string "variables[SOURCE_REF]=${SOURCE_REF}" \
+            "${GITLAB_TRIGGER_URL}"
