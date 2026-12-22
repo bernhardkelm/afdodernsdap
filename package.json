@@ -33,7 +33,7 @@
     "eslint-plugin-vue": "^10.13.0",
     "npm-run-all2": "^9.1.0",
     "prettier": "^3.10.3",
-    "typescript": "~5.9.3",
+    "typescript": "~7.1.2",
     "vite": "^6.4.6",
     "vite-plugin-checker": "^0.14.5",
     "vite-plugin-vue-devtools": "^7.7.10",
